@@ -1,0 +1,19 @@
+# Gradle
+.gradle/
+build/
+bin/
+out/
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Fichiers temporaires
+*.class
+*.log
+
+# Données sensibles
+.env
+.env.*
+!.env.example
