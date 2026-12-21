@@ -1,0 +1,14 @@
+services:
+  product-service:
+    image: minishop-product:1.0
+    ports:
+      - "8080:8080"
+
+  order-service:
+    image: minishop-order:1.0
+    ports:
+      - "8082:8082"
+    environment:
+      PRODUCT_SERVICE_URL: http://product-service:8080
+    depends_on:
+      - product-service

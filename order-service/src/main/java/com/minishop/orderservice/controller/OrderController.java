@@ -19,7 +19,11 @@ import java.util.concurrent.atomic.AtomicLong;
 public class OrderController {
 
     private final RestClient restClient =
-        RestClient.create("http://localhost:8080");
+        RestClient.create( System.getenv().getOrDefault(
+            "PRODUCT_SERVICE_URL",
+            "http://localhost:8080"
+        )
+    );
 
     private final List<Order> orders = new ArrayList<>();
     private final AtomicLong nextId = new AtomicLong(1);
